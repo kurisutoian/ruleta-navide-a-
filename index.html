@@ -86,16 +86,6 @@
             animation: rebotePuntero 0.12s ease-out;
         }
 
-        /* Luces navideñas parpadeantes */
-        @keyframes parpadeoLuz {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.85); }
-        }
-
-        .luz-navidad {
-            animation: parpadeoLuz 1.4s infinite ease-in-out;
-        }
-
         /* Animación de entrada para el modal */
         @keyframes aparecerModal {
             0% { opacity: 0; transform: scale(0.85) translateY(20px); }
@@ -126,7 +116,7 @@
     <!-- Guirnalda superior decorativa -->
     <div class="w-full h-3 bg-gradient-to-r from-emerald-900 via-amber-400 to-emerald-900 shadow-md border-b border-amber-200/40"></div>
 
-    <!-- Barra superior con controles de Audio y Gestión de Imágenes -->
+    <!-- Barra superior con controles de Audio y Gestión de Imágenes / Estado -->
     <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 z-20">
         <div class="flex items-center gap-2 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-400/30">
             <span class="text-xl">🎄</span>
@@ -141,11 +131,11 @@
                 <span id="textoAudio" class="hidden sm:inline">Sonido Activado</span>
             </button>
 
-            <!-- Botón para ver o cambiar las imágenes de las categorías -->
+            <!-- Botón para ver/cambiar imágenes o marcar categorías finalizadas -->
             <button id="btnConfig" type="button"
                 class="flex items-center gap-2 bg-emerald-900/80 hover:bg-emerald-800 active:scale-95 text-amber-100 border border-amber-400/50 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition shadow-lg">
                 <span>🖼️</span>
-                <span>Ver / Cambiar Premios</span>
+                <span>Premios y Estado</span>
             </button>
         </div>
     </header>
@@ -209,15 +199,15 @@
 
             <!-- Leyenda rápida de las 3 categorías -->
             <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mt-1">
-                <button type="button" onclick="verVistaPreviaCategoria(1)" class="text-xs bg-red-950/80 hover:bg-red-900 border border-amber-400/40 px-3 py-1.5 rounded-full text-amber-200 transition flex items-center gap-1.5">
+                <button id="leyendaCat1" type="button" onclick="verVistaPreviaCategoria(1)" class="text-xs bg-red-950/80 hover:bg-red-900 border border-amber-400/40 px-3 py-1.5 rounded-full text-amber-200 transition flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block border border-amber-300"></span>
                     <span>Categoría 1</span>
                 </button>
-                <button type="button" onclick="verVistaPreviaCategoria(2)" class="text-xs bg-emerald-950/80 hover:bg-emerald-900 border border-amber-400/40 px-3 py-1.5 rounded-full text-amber-200 transition flex items-center gap-1.5">
+                <button id="leyendaCat2" type="button" onclick="verVistaPreviaCategoria(2)" class="text-xs bg-emerald-950/80 hover:bg-emerald-900 border border-amber-400/40 px-3 py-1.5 rounded-full text-amber-200 transition flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block border border-amber-300"></span>
                     <span>Categoría 2</span>
                 </button>
-                <button type="button" onclick="verVistaPreviaCategoria(3)" class="text-xs bg-amber-950/80 hover:bg-amber-900 border border-amber-400/40 px-3 py-1.5 rounded-full text-amber-200 transition flex items-center gap-1.5">
+                <button id="leyendaCat3" type="button" onclick="verVistaPreviaCategoria(3)" class="text-xs bg-amber-950/80 hover:bg-amber-900 border border-amber-400/40 px-3 py-1.5 rounded-full text-amber-200 transition flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block border border-amber-100"></span>
                     <span>Categoría 3</span>
                 </button>
@@ -231,12 +221,12 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL DE RESULTADO GANADOR (Muestra la imagen de la categoría)        -->
+    <!-- MODAL DE RESULTADO (Muestra premio o aviso de Categoría Finalizada)   -->
     <!-- ===================================================================== -->
     <div id="modalResultado" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
         <div class="animacion-modal relative w-full max-w-4xl bg-gradient-to-b from-red-900 via-red-950 to-stone-950 border-2 border-amber-400 rounded-3xl shadow-[0_0_60px_rgba(250,204,21,0.4)] overflow-hidden flex flex-col max-h-[94vh]">
             
-            <!-- Encabezado Celebratorio -->
+            <!-- Encabezado Celebratorio o de Finalización -->
             <div class="px-5 pt-5 pb-3 text-center border-b border-amber-400/25 bg-black/25 relative">
                 <button id="btnCerrarModalX" type="button" aria-label="Cerrar ventana"
                     class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/40 hover:bg-red-800 text-amber-200 border border-amber-400/40 flex items-center justify-center text-lg font-bold transition">
@@ -251,7 +241,7 @@
             </div>
 
             <!-- Contenedor de la Imagen de Premios en Grande -->
-            <div class="p-3 sm:p-5 overflow-y-auto flex-1 flex flex-col items-center justify-center bg-black/30">
+            <div id="bloqueImagenPremios" class="p-3 sm:p-5 overflow-y-auto flex-1 flex flex-col items-center justify-center bg-black/30">
                 <div class="relative w-full rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-2xl bg-red-950/60 group">
                     <img id="imagenCategoriaGanadora" src="" alt="Premios de la categoría seleccionada"
                         class="w-full h-auto max-h-[56vh] object-contain mx-auto block transition-transform duration-300" />
@@ -266,6 +256,19 @@
 
                 <!-- Lista descriptiva de los premios incluidos -->
                 <p id="descripcionPremiosModal" class="mt-3 text-center text-xs sm:text-sm text-amber-100/90 max-w-2xl leading-relaxed px-2">
+                </p>
+            </div>
+
+            <!-- Tarjeta especial cuando la categoría ya está finalizada -->
+            <div id="bloqueCategoriaFinalizada" class="hidden p-6 sm:p-10 flex-1 flex-col items-center justify-center text-center bg-black/35">
+                <div class="w-20 h-20 rounded-full bg-amber-500/15 border-2 border-amber-400/60 flex items-center justify-center text-4xl mb-4 shadow-lg">
+                    🏁
+                </div>
+                <h3 id="tituloAvisoFinalizada" class="font-navidad text-2xl sm:text-4xl font-black text-amber-300 uppercase tracking-wide mb-2">
+                    CATEGORÍA FINALIZADA
+                </h3>
+                <p id="mensajeFinalizadaModal" class="text-sm sm:text-base text-amber-100/90 max-w-xl leading-relaxed">
+                    Los premios de esta categoría ya se agotaron. ¡Vuelve a girar para intentar en otra categoría!
                 </p>
             </div>
 
@@ -288,4 +291,817 @@
             class="absolute top-4 right-4 bg-red-800 hover:bg-red-700 text-white border border-amber-300 px-4 py-2 rounded-full text-sm font-bold shadow-xl z-10">
             ✕ Cerrar Vista Ampliada
         </button>
-        <img id="imagenPantallaCompleta" src="" alt="Vista ampliada de premios" class="max-w-full max-h-full object-contain rounded-xl border border-amber-400/40
+        <img id="imagenPantallaCompleta" src="" alt="Vista ampliada de premios" class="max-w-full max-h-full object-contain rounded-xl border border-amber-400/40 shadow-2xl" />
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CONFIGURACIÓN / ESTADO DE CATEGORÍAS E IMÁGENES            -->
+    <!-- ===================================================================== -->
+    <div id="modalConfiguracion" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+        <div class="animacion-modal w-full max-w-4xl bg-gradient-to-b from-emerald-950 via-stone-900 to-red-950 border-2 border-amber-400/80 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            
+            <div class="px-6 py-4 border-b border-amber-400/30 flex items-center justify-between bg-black/30">
+                <div>
+                    <h3 class="font-navidad text-xl sm:text-2xl font-bold text-amber-300">Premios, Imágenes y Estado</h3>
+                    <p class="text-xs text-amber-100/75">Marca una categoría como finalizada cuando se agoten sus premios o actualiza su imagen.</p>
+                </div>
+                <button id="btnCerrarConfig" type="button"
+                    class="w-9 h-9 rounded-full bg-black/40 hover:bg-red-800 text-amber-200 border border-amber-400/40 flex items-center justify-center font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Tarjeta Categoría 1 -->
+                <div class="bg-black/40 border border-amber-400/40 rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-2 gap-1">
+                            <span class="font-navidad font-bold text-amber-300 text-lg">CATEGORÍA 1</span>
+                            <span id="badgeEstadoConfig1" class="text-[11px] bg-emerald-700 text-amber-100 px-2 py-0.5 rounded-full font-semibold">Activa</span>
+                        </div>
+                        <div class="aspect-video w-full rounded-xl overflow-hidden bg-black/60 border border-amber-400/30 mb-2">
+                            <img id="previewConfig1" src="Cat. 1.jpg" alt="Categoría 1" class="w-full h-full object-cover" />
+                        </div>
+                        <p class="text-xs text-amber-100/80 line-clamp-3">
+                            Licuadora Black+Decker, Turbomix Imusa, Air Fryer Oster, Ventilador Samurai, Parlante Kalley, Arrocera Imusa, Microondas Kalley, Parlante VTA.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-2 pt-2 border-t border-white/10">
+                        <button id="btnToggleFinalizada1" type="button" onclick="alternarFinalizadaCategoria(1)"
+                            class="w-full bg-red-900/80 hover:bg-red-800 border border-red-400/50 text-amber-100 text-xs font-bold py-2 px-3 rounded-xl transition cursor-pointer">
+                            Marcar como Finalizada
+                        </button>
+                        <label class="cursor-pointer bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-semibold py-2 px-3 rounded-xl text-center transition">
+                            📁 Cambiar Imagen Cat. 1
+                            <input type="file" accept="image/*" class="hidden" onchange="cambiarImagenCategoria(1, event)" />
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Categoría 2 -->
+                <div class="bg-black/40 border border-amber-400/40 rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-2 gap-1">
+                            <span class="font-navidad font-bold text-amber-300 text-lg">CATEGORÍA 2</span>
+                            <span id="badgeEstadoConfig2" class="text-[11px] bg-emerald-700 text-amber-100 px-2 py-0.5 rounded-full font-semibold">Activa</span>
+                        </div>
+                        <div class="aspect-video w-full rounded-xl overflow-hidden bg-black/60 border border-amber-400/30 mb-2">
+                            <img id="previewConfig2" src="Categoria 2.jpg" alt="Categoría 2" class="w-full h-full object-cover" />
+                        </div>
+                        <p class="text-xs text-amber-100/80 line-clamp-3">
+                            Vajilla Corona, Edredón Finlandek, Plancha Remington, Secador Remington, Cafetera Oster, Batería de cocina Imusa.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-2 pt-2 border-t border-white/10">
+                        <button id="btnToggleFinalizada2" type="button" onclick="alternarFinalizadaCategoria(2)"
+                            class="w-full bg-red-900/80 hover:bg-red-800 border border-red-400/50 text-amber-100 text-xs font-bold py-2 px-3 rounded-xl transition cursor-pointer">
+                            Marcar como Finalizada
+                        </button>
+                        <label class="cursor-pointer bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-semibold py-2 px-3 rounded-xl text-center transition">
+                            📁 Cambiar Imagen Cat. 2
+                            <input type="file" accept="image/*" class="hidden" onchange="cambiarImagenCategoria(2, event)" />
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Categoría 3 -->
+                <div class="bg-black/40 border border-amber-400/40 rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-2 gap-1">
+                            <span class="font-navidad font-bold text-amber-300 text-lg">CATEGORÍA 3</span>
+                            <span id="badgeEstadoConfig3" class="text-[11px] bg-emerald-700 text-amber-100 px-2 py-0.5 rounded-full font-semibold">Activa</span>
+                        </div>
+                        <div class="aspect-video w-full rounded-xl overflow-hidden bg-black/60 border border-amber-400/30 mb-2">
+                            <img id="previewConfig3" src="Categoria 3.jpg" alt="Categoría 3" class="w-full h-full object-cover" />
+                        </div>
+                        <p class="text-xs text-amber-100/80 line-clamp-3">
+                            Waflera Oster, Exprimidor Black+Decker, Procesador Imusa, Sartenes, Sanduchera Kalley.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-2 pt-2 border-t border-white/10">
+                        <button id="btnToggleFinalizada3" type="button" onclick="alternarFinalizadaCategoria(3)"
+                            class="w-full bg-red-900/80 hover:bg-red-800 border border-red-400/50 text-amber-100 text-xs font-bold py-2 px-3 rounded-xl transition cursor-pointer">
+                            Marcar como Finalizada
+                        </button>
+                        <label class="cursor-pointer bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-semibold py-2 px-3 rounded-xl text-center transition">
+                            📁 Cambiar Imagen Cat. 3
+                            <input type="file" accept="image/*" class="hidden" onchange="cambiarImagenCategoria(3, event)" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-black/40 border-t border-amber-400/30 flex flex-wrap items-center justify-between gap-3">
+                <button id="btnRestaurarImagenes" type="button"
+                    class="text-xs sm:text-sm text-amber-200/80 hover:text-amber-200 underline">
+                    Restaurar imágenes y estados originales
+                </button>
+                <button id="btnGuardarConfig" type="button"
+                    class="bg-amber-400 hover:bg-amber-300 text-red-950 font-bold text-sm px-6 py-2.5 rounded-full shadow-lg transition">
+                    Listo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * CONFIGURACIÓN DE DATOS DE LAS CATEGORÍAS Y SEGMENTOS DE LA RULETA
+         * ============================================================================
+         */
+        const DATOS_CATEGORIAS_POR_DEFECTO = {
+            1: {
+                id: 1,
+                nombre: "CATEGORÍA 1",
+                imagen: "Cat. 1.jpg",
+                finalizada: false,
+                descripcion: "Premios incluidos: Licuadora Black+Decker, Turbomix Imusa, Air Fryer Oster, Ventilador Samurai, Parlante Kalley, Arrocera Imusa, Microondas Kalley y Parlante VTA."
+            },
+            2: {
+                id: 2,
+                nombre: "CATEGORÍA 2",
+                imagen: "Categoria 2.jpg",
+                finalizada: false,
+                descripcion: "Premios incluidos: Vajilla Corona, Edredón Finlandek, Plancha Remington, Secador Remington, Cafetera Oster y Batería de cocina Imusa."
+            },
+            3: {
+                id: 3,
+                nombre: "CATEGORÍA 3",
+                imagen: "Categoria 3.jpg",
+                finalizada: false,
+                descripcion: "Premios incluidos: Waflera Oster, Exprimidor Black+Decker, Procesador Imusa, Set de Sartenes y Sanduchera Kalley."
+            }
+        };
+
+        // Copia mutable de trabajo para permitir personalizar imágenes o marcar finalizadas
+        let categoriasData = JSON.parse(JSON.stringify(DATOS_CATEGORIAS_POR_DEFECTO));
+
+        // Exactamente 6 segmentos con las categorías repetidas 2 veces en orden alterno
+        const SEGMENTOS = [
+            { catId: 1, etiqueta: "CATEGORÍA 1", colorFondo: "#991b1b", colorBorde: "#facc15", colorTexto: "#fef08a" },
+            { catId: 2, etiqueta: "CATEGORÍA 2", colorFondo: "#065f46", colorBorde: "#facc15", colorTexto: "#ffffff" },
+            { catId: 3, etiqueta: "CATEGORÍA 3", colorFondo: "#b45309", colorBorde: "#fef08a", colorTexto: "#fffbeb" },
+            { catId: 1, etiqueta: "CATEGORÍA 1", colorFondo: "#7f1d1d", colorBorde: "#facc15", colorTexto: "#fef08a" },
+            { catId: 2, etiqueta: "CATEGORÍA 2", colorFondo: "#064e3b", colorBorde: "#facc15", colorTexto: "#ffffff" },
+            { catId: 3, etiqueta: "CATEGORÍA 3", colorFondo: "#92400e", colorBorde: "#fef08a", colorTexto: "#fffbeb" }
+        ];
+
+        /**
+         * ============================================================================
+         * MOTOR DE AUDIO FESTIVO (WEB AUDIO API SIN DEPENDENCIAS EXTERNAS)
+         * ============================================================================
+         */
+        class MotorAudioNavidad {
+            constructor() {
+                this.ctx = null;
+                this.silenciado = false;
+            }
+
+            inicializar() {
+                if (!this.ctx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        this.ctx = new AudioContextClass();
+                    }
+                }
+                if (this.ctx && this.ctx.state === "suspended") {
+                    this.ctx.resume();
+                }
+            }
+
+            alternarSilencio() {
+                this.silenciado = !this.silenciado;
+                return this.silenciado;
+            }
+
+            // Sonido de "clic" suave de madera/campana al pasar cada división
+            reproducirTick(velocidadNormalizada = 1) {
+                if (this.silenciado) return;
+                try {
+                    this.inicializar();
+                    if (!this.ctx) return;
+
+                    const ahora = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = "triangle";
+                    const freqBase = 520 + (velocidadNormalizada * 240);
+                    osc.frequency.setValueAtTime(freqBase, ahora);
+                    osc.frequency.exponentialRampToValueAtTime(140, ahora + 0.045);
+
+                    gain.gain.setValueAtTime(0.22, ahora);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.045);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(ahora);
+                    osc.stop(ahora + 0.05);
+                } catch (e) {
+                    // Ignorar si el navegador bloquea audio antes de interacción
+                }
+            }
+
+            // Fanfarria festiva navideña al detenerse en un premio activo
+            reproducirFanfarria() {
+                if (this.silenciado) return;
+                try {
+                    this.inicializar();
+                    if (!this.ctx) return;
+
+                    const ahora = this.ctx.currentTime;
+                    const notas = [
+                        { freq: 523.25, inicio: 0.00, duracion: 0.25 },
+                        { freq: 659.25, inicio: 0.11, duracion: 0.25 },
+                        { freq: 783.99, inicio: 0.22, duracion: 0.28 },
+                        { freq: 1046.50, inicio: 0.34, duracion: 0.65 }
+                    ];
+
+                    notas.forEach(nota => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(nota.freq, ahora + nota.inicio);
+
+                        gain.gain.setValueAtTime(0.001, ahora + nota.inicio);
+                        gain.gain.linearRampToValueAtTime(0.25, ahora + nota.inicio + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ahora + nota.inicio + nota.duracion);
+
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+
+                        osc.start(ahora + nota.inicio);
+                        osc.stop(ahora + nota.inicio + nota.duracion + 0.02);
+                    });
+                } catch (e) {
+                    // Ignorar errores de audio
+                }
+            }
+
+            // Sonido suave de aviso cuando cae en una categoría ya finalizada
+            reproducirAvisoFinalizada() {
+                if (this.silenciado) return;
+                try {
+                    this.inicializar();
+                    if (!this.ctx) return;
+
+                    const ahora = this.ctx.currentTime;
+                    const notas = [
+                        { freq: 392.00, inicio: 0.00, duracion: 0.22 },
+                        { freq: 329.63, inicio: 0.16, duracion: 0.35 }
+                    ];
+
+                    notas.forEach(nota => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(nota.freq, ahora + nota.inicio);
+
+                        gain.gain.setValueAtTime(0.001, ahora + nota.inicio);
+                        gain.gain.linearRampToValueAtTime(0.18, ahora + nota.inicio + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ahora + nota.inicio + nota.duracion);
+
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+
+                        osc.start(ahora + nota.inicio);
+                        osc.stop(ahora + nota.inicio + nota.duracion + 0.02);
+                    });
+                } catch (e) {
+                    // Ignorar errores de audio
+                }
+            }
+        }
+
+        const audioNavidad = new MotorAudioNavidad();
+
+        /**
+         * ============================================================================
+         * RENDERIZADO Y FÍSICA DE LA RULETA EN CANVAS
+         * ============================================================================
+         */
+        const canvasRuleta = document.getElementById("canvasRuleta");
+        const ctxRuleta = canvasRuleta.getContext("2d");
+        const punteroEl = document.getElementById("punteroRuleta");
+
+        let anguloActual = 0; // En radianes
+        let girando = false;
+        let indiceSegmentoAnterior = -1;
+        let faseLuces = 0;
+
+        function redimensionarCanvasRuleta() {
+            const contenedor = document.getElementById("contenedorCanvasRuleta");
+            const rect = contenedor.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvasRuleta.width = rect.width * dpr;
+            canvasRuleta.height = rect.height * dpr;
+            ctxRuleta.setTransform(dpr, 0, 0, dpr, 0, 0);
+            dibujarRuleta();
+        }
+
+        function obtenerIndiceGanador(angulo) {
+            const numSeg = SEGMENTOS.length;
+            const arco = (2 * Math.PI) / numSeg;
+            const anguloPuntero = (3 * Math.PI) / 2;
+            const anguloRelativo = ((anguloPuntero - angulo) % (2 * Math.PI) + (2 * Math.PI)) % (2 * Math.PI);
+            return Math.floor(anguloRelativo / arco) % numSeg;
+        }
+
+        function dibujarRuleta() {
+            const ancho = canvasRuleta.width / (window.devicePixelRatio || 1);
+            const alto = canvasRuleta.height / (window.devicePixelRatio || 1);
+            const cx = ancho / 2;
+            const cy = alto / 2;
+            const radioExterior = Math.min(cx, cy) - 4;
+            const radioSegmentos = radioExterior - 16;
+            const numSeg = SEGMENTOS.length;
+            const arco = (2 * Math.PI) / numSeg;
+
+            ctxRuleta.clearRect(0, 0, ancho, alto);
+
+            // 1. Aro exterior oscuro con luces navideñas
+            ctxRuleta.save();
+            ctxRuleta.beginPath();
+            ctxRuleta.arc(cx, cy, radioExterior, 0, 2 * Math.PI);
+            ctxRuleta.fillStyle = "#2b0902";
+            ctxRuleta.fill();
+            ctxRuleta.restore();
+
+            // 2. Dibujar los 6 segmentos rotados
+            for (let i = 0; i < numSeg; i++) {
+                const seg = SEGMENTOS[i];
+                const catFinalizada = Boolean(categoriasData[seg.catId]?.finalizada);
+                const inicio = anguloActual + i * arco;
+                const fin = inicio + arco;
+
+                ctxRuleta.save();
+                ctxRuleta.beginPath();
+                ctxRuleta.moveTo(cx, cy);
+                ctxRuleta.arc(cx, cy, radioSegmentos, inicio, fin);
+                ctxRuleta.closePath();
+
+                const colorBase = catFinalizada ? "#374151" : seg.colorFondo;
+                const grad = ctxRuleta.createRadialGradient(cx, cy, radioSegmentos * 0.15, cx, cy, radioSegmentos);
+                grad.addColorStop(0, colorBase);
+                grad.addColorStop(1, ajustarBrilloHex(colorBase, -25));
+                ctxRuleta.fillStyle = grad;
+                ctxRuleta.fill();
+
+                ctxRuleta.lineWidth = 3;
+                ctxRuleta.strokeStyle = catFinalizada ? "#9ca3af" : "#facc15";
+                ctxRuleta.stroke();
+
+                ctxRuleta.beginPath();
+                ctxRuleta.arc(cx, cy, radioSegmentos * 0.88, inicio + 0.04, fin - 0.04);
+                ctxRuleta.strokeStyle = catFinalizada ? "rgba(209, 213, 219, 0.25)" : "rgba(254, 240, 138, 0.35)";
+                ctxRuleta.lineWidth = 1.5;
+                ctxRuleta.stroke();
+
+                // 3. Texto de la Categoría dentro del segmento
+                ctxRuleta.translate(cx, cy);
+                ctxRuleta.rotate(inicio + arco / 2);
+
+                const tamanoFuente = Math.max(13, Math.floor(radioSegmentos * 0.095));
+                ctxRuleta.font = `900 ${tamanoFuente}px 'Cinzel', serif`;
+                ctxRuleta.textAlign = "right";
+                ctxRuleta.textBaseline = "middle";
+
+                ctxRuleta.shadowColor = "rgba(0, 0, 0, 0.85)";
+                ctxRuleta.shadowBlur = 5;
+                ctxRuleta.shadowOffsetX = 1;
+                ctxRuleta.shadowOffsetY = 2;
+
+                ctxRuleta.fillStyle = catFinalizada ? "#d1d5db" : seg.colorTexto;
+                const etiquetaSegmento = catFinalizada ? `${seg.etiqueta} (FIN)` : seg.etiqueta;
+                ctxRuleta.fillText(etiquetaSegmento, radioSegmentos * 0.82, 0);
+
+                ctxRuleta.font = `${Math.floor(tamanoFuente * 0.95)}px sans-serif`;
+                ctxRuleta.fillText(catFinalizada ? "✕" : "★", radioSegmentos * 0.34, 0);
+
+                ctxRuleta.restore();
+            }
+
+            // 4. Pines dorados y bombillas navideñas en el borde exterior
+            const totalPines = 18;
+            for (let p = 0; p < totalPines; p++) {
+                const angPin = anguloActual + (p * 2 * Math.PI) / totalPines;
+                const px = cx + Math.cos(angPin) * (radioExterior - 8);
+                const py = cy + Math.sin(angPin) * (radioExterior - 8);
+
+                ctxRuleta.save();
+                ctxRuleta.beginPath();
+                ctxRuleta.arc(px, py, 4.2, 0, 2 * Math.PI);
+
+                const encendido = (p + faseLuces) % 2 === 0;
+                ctxRuleta.fillStyle = encendido ? "#fef08a" : "#d97706";
+                if (encendido) {
+                    ctxRuleta.shadowColor = "#fde047";
+                    ctxRuleta.shadowBlur = 8;
+                }
+                ctxRuleta.fill();
+                ctxRuleta.restore();
+            }
+        }
+
+        function ajustarBrilloHex(hex, porcentaje) {
+            const num = parseInt(hex.replace("#", ""), 16);
+            const r = Math.min(255, Math.max(0, (num >> 16) + porcentaje));
+            const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + porcentaje));
+            const b = Math.min(255, Math.max(0, (num & 0x0000FF) + porcentaje));
+            return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+        }
+
+        /**
+         * ============================================================================
+         * ANIMACIÓN DE GIRO CON FÍSICA REALISTA (ACELERACIÓN Y DESACELERACIÓN)
+         * ============================================================================
+         */
+        function iniciarGiroRuleta() {
+            if (girando) return;
+            girando = true;
+
+            audioNavidad.inicializar();
+            actualizarEstadoBotones(true);
+
+            const anguloInicial = anguloActual;
+            const vueltasExtra = 6 + Math.floor(Math.random() * 4);
+            const desplazamientoAleatorio = Math.random() * 2 * Math.PI;
+            const distanciaTotal = vueltasExtra * 2 * Math.PI + desplazamientoAleatorio;
+
+            const duracionMs = 4800 + Math.random() * 1000;
+            const tiempoInicio = performance.now();
+
+            indiceSegmentoAnterior = obtenerIndiceGanador(anguloActual);
+
+            function easeOutQuint(t) {
+                return 1 - Math.pow(1 - t, 5);
+            }
+
+            function animarPaso(tiempoActual) {
+                const transcurrido = tiempoActual - tiempoInicio;
+                const progreso = Math.min(transcurrido / duracionMs, 1);
+
+                let factorCurva;
+                if (progreso < 0.08) {
+                    const tImpulso = progreso / 0.08;
+                    factorCurva = 0.04 * (tImpulso * tImpulso);
+                } else {
+                    const tDesacel = (progreso - 0.08) / 0.92;
+                    factorCurva = 0.04 + 0.96 * easeOutQuint(tDesacel);
+                }
+
+                anguloActual = anguloInicial + distanciaTotal * factorCurva;
+
+                const indiceActual = obtenerIndiceGanador(anguloActual);
+                if (indiceActual !== indiceSegmentoAnterior) {
+                    indiceSegmentoAnterior = indiceActual;
+                    const velocidadAprox = 1 - progreso;
+                    audioNavidad.reproducirTick(velocidadAprox);
+
+                    punteroEl.classList.remove("puntero-tick");
+                    void punteroEl.offsetWidth;
+                    punteroEl.classList.add("puntero-tick");
+                }
+
+                dibujarRuleta();
+
+                if (progreso < 1) {
+                    requestAnimationFrame(animarPaso);
+                } else {
+                    anguloActual = anguloActual % (2 * Math.PI);
+                    girando = false;
+                    actualizarEstadoBotones(false);
+
+                    const idxGanador = obtenerIndiceGanador(anguloActual);
+                    const segmentoGanador = SEGMENTOS[idxGanador];
+                    const estaFinalizada = Boolean(categoriasData[segmentoGanador.catId]?.finalizada);
+
+                    if (estaFinalizada) {
+                        audioNavidad.reproducirAvisoFinalizada();
+                    } else {
+                        audioNavidad.reproducirFanfarria();
+                        lanzarConfetiCelebracion();
+                    }
+
+                    setTimeout(() => {
+                        mostrarModalPremio(segmentoGanador.catId, true);
+                    }, 450);
+                }
+            }
+
+            requestAnimationFrame(animarPaso);
+        }
+
+        function actualizarEstadoBotones(deshabilitado) {
+            document.getElementById("btnGirarPrincipal").disabled = deshabilitado;
+            document.getElementById("btnCentroRuleta").disabled = deshabilitado;
+        }
+
+        /**
+         * ============================================================================
+         * GESTIÓN DE MODALES, ESTADO FINALIZADA E IMÁGENES DE CATEGORÍAS
+         * ============================================================================
+         */
+        function sincronizarInterfazEstados() {
+            [1, 2, 3].forEach(id => {
+                const finalizada = Boolean(categoriasData[id]?.finalizada);
+                const badge = document.getElementById(`badgeEstadoConfig${id}`);
+                const btnToggle = document.getElementById(`btnToggleFinalizada${id}`);
+                const leyendaBtn = document.getElementById(`leyendaCat${id}`);
+
+                if (badge) {
+                    badge.textContent = finalizada ? "Finalizada" : "Activa";
+                    badge.className = finalizada
+                        ? "text-[11px] bg-red-700 text-amber-100 px-2 py-0.5 rounded-full font-semibold"
+                        : "text-[11px] bg-emerald-700 text-amber-100 px-2 py-0.5 rounded-full font-semibold";
+                }
+
+                if (btnToggle) {
+                    btnToggle.textContent = finalizada ? "Reactivar Categoría" : "Marcar como Finalizada";
+                    btnToggle.className = finalizada
+                        ? "w-full bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-400/50 text-amber-100 text-xs font-bold py-2 px-3 rounded-xl transition cursor-pointer"
+                        : "w-full bg-red-900/80 hover:bg-red-800 border border-red-400/50 text-amber-100 text-xs font-bold py-2 px-3 rounded-xl transition cursor-pointer";
+                }
+
+                if (leyendaBtn) {
+                    const etiquetaBase = `Categoría ${id}`;
+                    leyendaBtn.innerHTML = finalizada
+                        ? `<span class="w-2.5 h-2.5 rounded-full bg-gray-400 inline-block"></span><span>${etiquetaBase} (Finalizada)</span>`
+                        : `<span class="w-2.5 h-2.5 rounded-full ${id === 1 ? "bg-red-600 border-amber-300" : id === 2 ? "bg-emerald-600 border-amber-300" : "bg-amber-500 border-amber-100"} inline-block border"></span><span>${etiquetaBase}</span>`;
+                }
+            });
+
+            dibujarRuleta();
+        }
+
+        window.alternarFinalizadaCategoria = function(catId) {
+            if (!categoriasData[catId]) return;
+            categoriasData[catId].finalizada = !categoriasData[catId].finalizada;
+            sincronizarInterfazEstados();
+        };
+
+        function mostrarModalPremio(catId, esGanadorReal = true) {
+            const info = categoriasData[catId];
+            if (!info) return;
+
+            const modal = document.getElementById("modalResultado");
+            const etiquetaEstado = document.getElementById("etiquetaEstadoModal");
+            const titulo = document.getElementById("tituloCategoriaGanadora");
+            const bloqueImagen = document.getElementById("bloqueImagenPremios");
+            const bloqueFinalizada = document.getElementById("bloqueCategoriaFinalizada");
+            const tituloFinalizada = document.getElementById("tituloAvisoFinalizada");
+            const mensajeFinalizada = document.getElementById("mensajeFinalizadaModal");
+            const img = document.getElementById("imagenCategoriaGanadora");
+            const desc = document.getElementById("descripcionPremiosModal");
+
+            titulo.textContent = info.nombre;
+
+            if (info.finalizada) {
+                etiquetaEstado.textContent = "⛔ CATEGORÍA SIN PREMIOS DISPONIBLES ⛔";
+                bloqueImagen.classList.add("hidden");
+                bloqueImagen.classList.remove("flex");
+                bloqueFinalizada.classList.remove("hidden");
+                bloqueFinalizada.classList.add("flex");
+                tituloFinalizada.textContent = `${info.nombre} FINALIZADA`;
+                mensajeFinalizada.textContent = `La ${info.nombre} ya está finalizada porque se agotaron sus premios. Cierra esta ventana y vuelve a girar la ruleta.`;
+            } else {
+                etiquetaEstado.textContent = esGanadorReal
+                    ? "🎉 ¡FELICITACIONES! CATEGORÍA SELECCIONADA 🎉"
+                    : "🎁 VISTA PREVIA DE PREMIOS DISPONIBLES 🎁";
+                bloqueFinalizada.classList.add("hidden");
+                bloqueFinalizada.classList.remove("flex");
+                bloqueImagen.classList.remove("hidden");
+                bloqueImagen.classList.add("flex");
+
+                img.src = info.imagen;
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = `https://placehold.co/1200x675/7f0909/facc15?text=${encodeURIComponent(info.nombre + ' - Premios Navideños')}`;
+                };
+                desc.textContent = info.descripcion;
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        window.verVistaPreviaCategoria = function(catId) {
+            if (girando) return;
+            mostrarModalPremio(catId, false);
+        };
+
+        function cerrarModalPremio() {
+            const modal = document.getElementById("modalResultado");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        window.cambiarImagenCategoria = function(catId, evento) {
+            const archivo = evento.target.files && evento.target.files[0];
+            if (!archivo) return;
+
+            const lector = new FileReader();
+            lector.onload = function(e) {
+                const dataUrl = e.target.result;
+                categoriasData[catId].imagen = dataUrl;
+                document.getElementById(`previewConfig${catId}`).src = dataUrl;
+            };
+            lector.readAsDataURL(archivo);
+        };
+
+        function restaurarImagenesPorDefecto() {
+            categoriasData = JSON.parse(JSON.stringify(DATOS_CATEGORIAS_POR_DEFECTO));
+            [1, 2, 3].forEach(id => {
+                document.getElementById(`previewConfig${id}`).src = categoriasData[id].imagen;
+            });
+            sincronizarInterfazEstados();
+        }
+
+        /**
+         * ============================================================================
+         * EFECTOS VISUALES DE NIEVE AMBIENTAL Y CONFETI DE CELEBRACIÓN
+         * ============================================================================
+         */
+        const canvasEfectos = document.getElementById("canvasEfectos");
+        const ctxEfectos = canvasEfectos.getContext("2d");
+        let coposNieve = [];
+        let particulasConfeti = [];
+
+        function redimensionarCanvasEfectos() {
+            canvasEfectos.width = window.innerWidth;
+            canvasEfectos.height = window.innerHeight;
+        }
+
+        function inicializarNieve() {
+            coposNieve = [];
+            const cantidad = Math.min(65, Math.floor(window.innerWidth / 18));
+            for (let i = 0; i < cantidad; i++) {
+                coposNieve.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    r: 1.5 + Math.random() * 2.8,
+                    velY: 0.5 + Math.random() * 1.1,
+                    velX: (Math.random() - 0.5) * 0.6,
+                    opacidad: 0.35 + Math.random() * 0.55
+                });
+            }
+        }
+
+        function lanzarConfetiCelebracion() {
+            const colores = ["#facc15", "#ef4444", "#10b981", "#ffffff", "#f59e0b"];
+            for (let i = 0; i < 130; i++) {
+                particulasConfeti.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+                    y: window.innerHeight * 0.45,
+                    velX: (Math.random() - 0.5) * 16,
+                    velY: -8 - Math.random() * 12,
+                    gravedad: 0.32,
+                    tamano: 6 + Math.random() * 6,
+                    color: colores[Math.floor(Math.random() * colores.length)],
+                    rotacion: Math.random() * 360,
+                    velRotacion: (Math.random() - 0.5) * 12,
+                    vida: 1
+                });
+            }
+        }
+
+        function animarEfectosAmbientales() {
+            ctxEfectos.clearRect(0, 0, canvasEfectos.width, canvasEfectos.height);
+
+            coposNieve.forEach(copo => {
+                copo.y += copo.velY;
+                copo.x += copo.velX;
+
+                if (copo.y > canvasEfectos.height) {
+                    copo.y = -5;
+                    copo.x = Math.random() * canvasEfectos.width;
+                }
+                if (copo.x > canvasEfectos.width) copo.x = 0;
+                if (copo.x < 0) copo.x = canvasEfectos.width;
+
+                ctxEfectos.beginPath();
+                ctxEfectos.arc(copo.x, copo.y, copo.r, 0, Math.PI * 2);
+                ctxEfectos.fillStyle = `rgba(255, 255, 255, ${copo.opacidad})`;
+                ctxEfectos.fill();
+            });
+
+            for (let i = particulasConfeti.length - 1; i >= 0; i--) {
+                const p = particulasConfeti[i];
+                p.velY += p.gravedad;
+                p.x += p.velX;
+                p.y += p.velY;
+                p.rotacion += p.velRotacion;
+                p.vida -= 0.008;
+
+                if (p.vida <= 0 || p.y > canvasEfectos.height + 20) {
+                    particulasConfeti.splice(i, 1);
+                    continue;
+                }
+
+                ctxEfectos.save();
+                ctxEfectos.translate(p.x, p.y);
+                ctxEfectos.rotate((p.rotacion * Math.PI) / 180);
+                ctxEfectos.globalAlpha = Math.max(0, p.vida);
+                ctxEfectos.fillStyle = p.color;
+                ctxEfectos.fillRect(-p.tamano / 2, -p.tamano / 2, p.tamano, p.tamano * 0.6);
+                ctxEfectos.restore();
+            }
+
+            requestAnimationFrame(animarEfectosAmbientales);
+        }
+
+        /**
+         * ============================================================================
+         * INICIALIZACIÓN Y EVENTOS DE INTERFAZ
+         * ============================================================================
+         */
+        window.addEventListener("load", () => {
+            redimensionarCanvasRuleta();
+            redimensionarCanvasEfectos();
+            inicializarNieve();
+            animarEfectosAmbientales();
+            sincronizarInterfazEstados();
+
+            setInterval(() => {
+                faseLuces = (faseLuces + 1) % 2;
+                if (!girando) {
+                    dibujarRuleta();
+                }
+            }, 650);
+        });
+
+        window.addEventListener("resize", () => {
+            redimensionarCanvasRuleta();
+            redimensionarCanvasEfectos();
+        });
+
+        document.getElementById("btnGirarPrincipal").addEventListener("click", iniciarGiroRuleta);
+        document.getElementById("btnCentroRuleta").addEventListener("click", iniciarGiroRuleta);
+
+        window.addEventListener("keydown", (e) => {
+            if (e.code === "Space") {
+                const modalResAbierto = !document.getElementById("modalResultado").classList.contains("hidden");
+                const modalCfgAbierto = !document.getElementById("modalConfiguracion").classList.contains("hidden");
+                const visorAbierto = !document.getElementById("visorPantallaCompleta").classList.contains("hidden");
+                if (!modalResAbierto && !modalCfgAbierto && !visorAbierto && !girando) {
+                    e.preventDefault();
+                    iniciarGiroRuleta();
+                }
+            }
+        });
+
+        document.getElementById("btnAudio").addEventListener("click", () => {
+            const silenciado = audioNavidad.alternarSilencio();
+            document.getElementById("iconoAudio").textContent = silenciado ? "🔇" : "🔊";
+            document.getElementById("textoAudio").textContent = silenciado ? "Silenciado" : "Sonido Activado";
+        });
+
+        document.getElementById("btnCerrarModalX").addEventListener("click", cerrarModalPremio);
+        document.getElementById("btnVolverAGirar").addEventListener("click", cerrarModalPremio);
+
+        const visorPantallaCompleta = document.getElementById("visorPantallaCompleta");
+        const imgPantallaCompleta = document.getElementById("imagenPantallaCompleta");
+
+        document.getElementById("btnZoomImagen").addEventListener("click", () => {
+            imgPantallaCompleta.src = document.getElementById("imagenCategoriaGanadora").src;
+            visorPantallaCompleta.classList.remove("hidden");
+            visorPantallaCompleta.classList.add("flex");
+        });
+
+        document.getElementById("imagenCategoriaGanadora").addEventListener("click", () => {
+            imgPantallaCompleta.src = document.getElementById("imagenCategoriaGanadora").src;
+            visorPantallaCompleta.classList.remove("hidden");
+            visorPantallaCompleta.classList.add("flex");
+        });
+
+        visorPantallaCompleta.addEventListener("click", () => {
+            visorPantallaCompleta.classList.add("hidden");
+            visorPantallaCompleta.classList.remove("flex");
+        });
+
+        const modalConfig = document.getElementById("modalConfiguracion");
+        document.getElementById("btnConfig").addEventListener("click", () => {
+            if (girando) return;
+            sincronizarInterfazEstados();
+            modalConfig.classList.remove("hidden");
+            modalConfig.classList.add("flex");
+        });
+
+        document.getElementById("btnCerrarConfig").addEventListener("click", () => {
+            modalConfig.classList.add("hidden");
+            modalConfig.classList.remove("flex");
+        });
+
+        document.getElementById("btnGuardarConfig").addEventListener("click", () => {
+            modalConfig.classList.add("hidden");
+            modalConfig.classList.remove("flex");
+        });
+
+        document.getElementById("btnRestaurarImagenes").addEventListener("click", restaurarImagenesPorDefecto);
+    </script>
+</body>
+</html>
